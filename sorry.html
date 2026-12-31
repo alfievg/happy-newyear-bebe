@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sebelum ganti tahun</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  min-height:100vh;
+  background:#1d1b3a;
+  color:#eeeaf6;
+  font:1.05rem/1.85 Lora,Georgia,serif;
+  padding:48px 22px;
+}
+
+main{
+  max-width:34rem;
+  margin:0 auto;
+  position:relative;
+  z-index:1;
+}
+
+h1{
+  font-size:2.1rem;
+  line-height:1.3;
+  color:#ffd58a;
+  margin-bottom:28px;
+}
+
+h2{
+  font-size:1.25rem;
+  color:#ffd58a;
+  margin:40px 0 12px;
+}
+
+p{
+  margin-bottom:16px;
+}
+
+ul{
+  padding-left:1.2rem;
+}
+
+li{
+  margin-bottom:8px;
+}
+
+.ttd{
+  font:600 1.9rem Caveat,cursive;
+  color:#f6b8c8;
+}
+
+.tanya{
+  margin-top:44px;
+  padding-top:28px;
+  border-top:1px solid #4a4673;
+  text-align:center;
+}
+
+.tombol{
+  display:flex;
+  gap:12px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+button,.kirim{
+  font:600 1rem Lora,Georgia,serif;
+  padding:13px 26px;
+  border-radius:999px;
+  border:2px solid #ffd58a;
+  background:transparent;
+  color:#ffd58a;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-block;
+  transition:transform .15s ease,background-color .2s ease;
+}
+
+button:hover,.kirim:hover{
+  transform:translateY(-1px);
+}
+
+.ya,.kirim{
+  background:#ffd58a;
+  color:#1d1b3a;
+}
+
+button:focus-visible,.kirim:focus-visible{
+  outline:3px solid #fff;
+  outline-offset:3px;
+}
+
+#balasan{
+  margin-top:24px;
+}
+
+#langit{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+
+[hidden]{
+  display:none!important;
+}
+
+header{
+  text-align:center;
+  margin-bottom:44px;
+}
+
+header h1{
+  font-size:2.6rem;
+  margin-bottom:8px;
+}
+
+#hitung{
+  font-size:1.5rem;
+  color:#f6b8c8;
+  font-variant-numeric:tabular-nums;
+}
+
+#sampul{
+  text-align:center;
+}
+
+#peluk{
+  user-select:none;
+  -webkit-user-select:none;
+  touch-action:none;
+}
+
+textarea,input[type="text"]{
+  width:100%;
+  padding:12px;
+  border-radius:12px;
+  border:2px solid #4a4673;
+  background:#26244a;
+  color:inherit;
+  font:inherit;
+}
+
+#kertas{
+  min-height:3.8em;
+  margin-top:14px;
+  font-style:italic;
+  color:#f6b8c8;
+  text-align:center;
+}
+
+.tengah{
+  text-align:center;
+}
+
+#arena{
+  position:relative;
+  height:200px;
+  border:2px dashed #4a4673;
+  border-radius:16px;
+}
+
+#hati{
+  position:absolute;
+  left:40%;
+  top:35%;
+  border:0;
+  padding:6px;
+  font-size:2rem;
+}
+
+#kangen{
+  width:100%;
+  accent-color:#f6b8c8;
+}
+
+#buket{
+  font-size:2rem;
+  min-height:3.8rem;
+  margin-top:14px;
+}
+
+#kartu{
+  position:relative;
+  height:130px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  border-radius:16px;
+  background:#26244a;
+  padding:16px;
+  margin-bottom:12px;
+  overflow:hidden;
+}
+
+#kartu p{
+  margin:0;
+  color:#ffd58a;
+}
+
+#gosok{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  touch-action:none;
+  cursor:pointer;
+}
+
+#bulat{
+  width:110px;
+  height:110px;
+  margin:24px auto;
+  border-radius:50%;
+  background:#f6b8c8;
+  animation:napas 8s ease-in-out infinite;
+}
+
+@keyframes napas{
+  0%,100%{
+    transform:scale(.55);
+  }
+  50%{
+    transform:scale(1);
+  }
+}
+
+@media (prefers-reduced-motion:reduce){
+  #bulat{
+    animation-duration:16s;
+  }
+}
+
+.kotak-info{
+  background:#26244a;
+  border:1px solid #4a4673;
+  border-radius:16px;
+  padding:18px;
+  margin-top:12px;
+}
+
+.pilihan-baris{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin-top:8px;
+}
+
+.pilihan-baris label{
+  cursor:pointer;
+}
+
+.daftar-resolusi{
+  list-style:none;
+  padding-left:0;
+  margin-top:12px;
+}
+
+.daftar-resolusi li{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:8px 12px;
+  border-radius:10px;
+  background:#1d1b3a;
+}
+
+.hapus-item{
+  padding:4px 12px;
+  font-size:.85rem;
+}
+
+#hasilTopik,
+#hasilKuis,
+#ringkasFokus,
+#ringkasSiap{
+  margin-top:12px;
+  color:#f6b8c8;
+}
+</style>
+</head>
+<body>
+<canvas id="langit" aria-hidden="true"></canvas>
+
+<main>
+  <header>
+    <h1>Happy New Year 2027 🎆</h1>
+    <p id="hitung"></p>
+    <div class="tombol">
+      <button id="nyala">Nyalakan kembang api</button>
+      <button id="bersihkan">Bersihkan langit</button>
+    </div>
+  </header>
+
+  <div id="sampul">
+    <p>Ada surat kecil buat kamu.</p>
+    <button class="ya" id="buka">💌 Buka suratnya</button>
+  </div>
+
+  <div id="isi" hidden>
+    <h2>Sebelum ganti tahun, aku mau minta maaf untuk hari ini.</h2>
+
+    <p>Tadi kita berantem, dan jujur aku kepikiran terus terusan.</p>
+    <p>Maaf ya kalau ada ketikan atau sikapku yang bikin kamu sakit hati. Aku gamau kitanya cuma diem dieman terus dan akhirnya malah makin jauh.</p>
+    <p>Kalo kamu udah mau chat aku dan maafin aku, langsung chat yaa. aku tungguin koo sampe aku kolot jugaa.</p>
+
+    <h2>Yang mau aku usahain di 2027</h2>
+    <ul>
+      <li>Selalu ada buat kamu, disaat kamu lagi sedih, susah ataupun seneng.</li>
+      <li>Ngomong baik-baik kalau ada yang ganjel, bukan cuma dipendem.</li>
+      <li>Lebih sering nanya kabarmu, dan peka kalo kamu mau gimana.</li>
+      <li>pokonya bakal selalu ada buat kamu disaat kamu butuh apa apa.</li>
+    </ul>
+
+    <p style="margin-top:28px">Selamat tahun baru, ya. Aku masih pengen banget ngejalanin hubungan ini bareng kamu.</p>
+    <p class="ttd" id="nama"></p>
+
+    <h2>Toples pesan kecil</h2>
+    <div class="tengah"><button id="ambil">🫙 Ambil satu kertas</button></div>
+    <p id="kertas" aria-live="polite"></p>
+
+    <h2>Peluk jarak jauh</h2>
+    <div class="tengah"><button id="peluk">🤗 Tahan untuk peluk</button></div>
+    <p id="hasilPeluk" class="tengah" aria-live="polite"></p>
+
+    <h2>Buka kalau lagi…</h2>
+    <div class="tombol">
+      <button class="buka-kalau" data-p="Aku juga kangen. Chat aku ya, kapan aja pasti aku bales.">Kangen</button>
+      <button class="buka-kalau" data-p="Capek ya?ututututu, istirahat ajaa maaf yaa untuk hari ini.">Capek</button>
+      <button class="buka-kalau" data-p="Marahin aja aku gapapaa, aku pasti dengerinn omelan kamuu.">Kesel sama aku</button>
+    </div>
+    <p id="pesanKalau" class="tengah" aria-live="polite"></p>
+
+    <h2>Seberapa kangen kamu sama aku?</h2>
+    <input type="range" id="kangen" min="0" max="100" value="0" aria-label="Tingkat kangen">
+    <p id="hasilKangen" class="tengah" aria-live="polite">Geser dong.</p>
+
+    <h2>Rangkai buketmu</h2>
+    <p>Aku belum bisa kasih langsung, jadi pilih sendiri bunganya.</p>
+    <div class="tombol">
+      <button class="bunga">🌹</button>
+      <button class="bunga">🌷</button>
+      <button class="bunga">🌻</button>
+      <button class="bunga">🌸</button>
+    </div>
+    <p id="buket" class="tengah" aria-live="polite"></p>
+    <div class="tengah"><button id="ulang">Rangkai ulang</button></div>
+
+    <h2>Hari ini kamu lagi gimana?</h2>
+    <div class="tombol">
+      <button class="rasa" data-p="YEYYYY COBAA CERITAAA BEBEE">😊 Seneng</button>
+      <button class="rasa" data-p="Kenapaaa sayangg??mau cerita ndaa">😔 Sedih</button>
+      <button class="rasa" data-p="Wajar kok emang bener akunya ngeselinn hehe, gapapaa.">😤 Kesel</button>
+      <button class="rasa" data-p="Tidur yang nyenyak yaa, goodnightt">😴 Ngantuk</button>
+    </div>
+    <p id="balasRasa" class="tengah" aria-live="polite"></p>
+
+    <h2>Kalau nanti ketemu, mau ngapain?</h2>
+    <p>Centang yang kamu mau.</p>
+    <div class="pilihan-baris">
+      <label><input type="checkbox" class="rencana" value="Kulineran bareng"> Kulineran bareng 🍢</label>
+      <label><input type="checkbox" class="rencana" value="Jalan sore"> Jalan sore 🌇</label>
+      <label><input type="checkbox" class="rencana" value="Foto berdua"> Foto berdua 📸</label>
+      <label><input type="checkbox" class="rencana" value="Nonton di bioskop"> Nonton di bioskop 🍿</label>
+    </div>
+
+    <h2>Tangkap hatinya</h2>
+    <p>Kejar sampai 10, ada pesan rahasia.</p>
+    <div id="arena"><button id="hati" aria-label="Tangkap hati">💗</button></div>
+    <p id="skor" class="tengah" aria-live="polite">0 / 10</p>
+
+    <h2>Kenapa aku sayang kamu</h2>
+    <p>Ketuk kartunya satu-satu.</p>
+    <div class="tombol">
+      <button class="alasan" data-p="Karena aku jatuh cinta pandangan pertama.">❔</button>
+      <button class="alasan" data-p="Kamu satu satunya yang aku punyaa bee.">❔</button>
+      <button class="alasan" data-p="Kamu perhatian sama hal-hal kecil tentang aku.">❔</button>
+      <button class="alasan" data-p="Karena itu kamu.">❔</button>
+    </div>
+
+    <h2>Gosok kartunya</h2>
+    <div id="kartu">
+      <p>Jarak boleh jauh jauhh banget, tapi kamu tetep rumahku beee 🏡</p>
+      <canvas id="gosok" aria-hidden="true"></canvas>
+    </div>
+    <div class="tengah"><button id="intip">Buka tanpa gosok</button></div>
+
+    <h2>Mulai obrolannya dari mana?</h2>
+    <p>Pilih topik pembuka yang paling pas kalau kita mulai ngobrol lagi:</p>
+    <div class="tombol">
+      <button class="topik" data-p="Bahas kejadian hari ini pake kepala dingin biar ga salah paham.">Bahas hari ini</button>
+      <button class="topik" data-p="Cerita hal random aja dulu biar suasananya cair ndaa canggung lagi.">Obrolan random</button>
+      <button class="topik" data-p="Kasih waktu sendirii duluu, biar ego nya turun.">Kasih jeda dulu</button>
+    </div>
+    <p id="hasilTopik" class="tengah" aria-live="polite"></p>
+
+    <h2>Hal yang bisa kita perbaiki bareng</h2>
+    <div class="kotak-info">
+      <div class="pilihan-baris">
+        <label><input type="checkbox" class="fokus" value="Bilang langsung kalau ada yang bikin ga nyaman"> Bilang langsung kalau ada yang bikin ga nyaman</label>
+        <label><input type="checkbox" class="fokus" value="Gapake nada tinggi saat lagi capek"> Gapake nada tinggi saat lagi capek</label>
+        <label><input type="checkbox" class="fokus" value="Saling minta maaf kalau mulai emosi"> Saling minta maaf kalau mulai emosi</label>
+      </div>
+      <p id="ringkasFokus" class="tengah" aria-live="polite"></p>
+    </div>
+
+    <h2>Catat resolusi 2027</h2>
+    <div class="kotak-info">
+      <input type="text" id="inputResolusi" placeholder="Tulis satu target kecil untuk 2027...">
+      <div class="tombol" style="margin-top:12px">
+        <button id="tambahResolusi">Simpan catatan</button>
+      </div>
+      <ul id="daftarResolusi" class="daftar-resolusi" aria-live="polite"></ul>
+    </div>
+
+    <h2>Kuis singkat tahun baru</h2>
+    <p>Tahun 2027 termasuk tahun kabisat atau bukan?</p>
+    <div class="tombol">
+      <button class="kuis" data-p="Tepat! 2027 bukan tahun kabisat (Februari punya 28 hari).">Bukan kabisat</button>
+      <button class="kuis" data-p="Kurang tepat, tahun kabisat habis dibagi 4; 2027 punya 365 hari.">Tahun kabisat</button>
+    </div>
+    <p id="hasilKuis" class="tengah" aria-live="polite"></p>
+
+    <h2>Ceklist awal tahun</h2>
+    <div class="kotak-info">
+      <div class="pilihan-baris">
+        <label><input type="checkbox" class="siap" value="Istirahat cukup"> Istirahat cukup</label>
+        <label><input type="checkbox" class="siap" value="Menulis satu target kecil"> Menulis satu target kecil</label>
+        <label><input type="checkbox" class="siap" value="Melepas rasa ganjal hari ini"> Melepas rasa ganjal hari ini</label>
+      </div>
+      <p id="ringkasSiap" class="tengah" aria-live="polite"></p>
+    </div>
+
+    <h2>Tarik napas bareng</h2>
+    <div id="bulat"></div>
+    <p class="tengah">Tarik napas waktu lingkarannya membesar, buang waktu mengecil.</p>
+
+    <h2>Butuh dipuji?</h2>
+    <div class="tengah"><button id="puji">✨ Puji aku</button></div>
+    <p id="pujian" class="tengah" aria-live="polite"></p>
+
+    <h2>Harapanmu di 2027</h2>
+    <label for="harapan">Tulis di sini, nanti ikut terkirim bareng jawabanmu.</label>
+    <textarea id="harapan" rows="3"></textarea>
+
+    <section class="tanya">
+      <p>Jadi, aku dimaafin nggak?</p>
+      <div class="tombol">
+        <button class="ya" id="ya">Iya, dimaafin</button>
+        <button id="belum">Belum dulu</button>
+      </div>
+      <div id="balasan" aria-live="polite"></div>
+    </section>
+  </div>
+</main>
+
+<script>
+const NAMA = "pipiyy";
+
+document.getElementById("nama").textContent = NAMA;
+const balasan = document.getElementById("balasan");
+
+function buatLinkTelegram(teksPesan) {
+  return "https://t.me/share/url?url=" + encodeURIComponent(" ") + "&text=" + encodeURIComponent(teksPesan);
+}
+
+function jawab(teks, pesan) {
+  const url = buatLinkTelegram(pesan);
+  balasan.innerHTML = "<p>yey nanti chat aku ya</p><a class='kirim' target='_blank' rel='noopener'>Kirim jawabanku lewat Telegram</a>";
+  const tautan = balasan.querySelector("a");
+  tautan.href = url;
+
+  // harapan dan pilihan dibaca saat tombol kirim dipencet
+  tautan.onclick = () => {
+    const harapan = document.getElementById("harapan").value.trim();
+    const rencana = [...document.querySelectorAll(".rencana:checked")].map(x => x.value);
+    const fokus = [...document.querySelectorAll(".fokus:checked")].map(x => x.value);
+    const siap = [...document.querySelectorAll(".siap:checked")].map(x => x.value);
+    let isi = pesan;
+    if (rencana.length) isi += "\n\nPas ketemu aku mau: " + rencana.join(", ");
+    if (fokus.length) isi += "\n\nHal yang mau kita perbaiki bareng: " + fokus.join(", ");
+    if (siap.length) isi += "\n\nCeklist awal tahun: " + siap.join(", ");
+    if (harapan) isi += "\n\nHarapanku di 2027: " + harapan;
+    tautan.href = buatLinkTelegram(isi);
+  };
+}
+
+document.getElementById("ya").onclick = () => {
+  jawab(
+    "Makasih banyak. Aku lega banget, dan aku bakal jaga kesempatan ini.",
+    "Aku maafin kamu. Selamat tahun baru ya 🤍"
+  );
+  kembangApi();
+};
+
+const rayuan = [
+  "Harus mau dong 🥺",
+  "Ayolah, maafin aku ya?",
+  "Masa tahun baru masih ngambek? 🥹",
+  "Aku traktir makanan kesukaanmu, deh.",
+  "Pencet yang kuning aja, ya ya ya?",
+  "Aku tungguin sampai dimaafin 🤍"
+];
+let tolak = 0;
+document.getElementById("belum").onclick = () => {
+  balasan.innerHTML = "<p>" + rayuan[tolak % rayuan.length] + "</p>";
+  tolak++;
+  // tombol "Iya" makin besar setiap ditolak
+  const besar = Math.min(1 + tolak * 0.15, 1.9);
+  const ya = document.getElementById("ya");
+  ya.style.fontSize = besar + "rem";
+  ya.style.padding = 13 * besar + "px " + 26 * besar + "px";
+};
+
+const c = document.getElementById("langit");
+const g = c.getContext("2d");
+let titik = [];
+let berhenti = false;
+let jalan = false;
+
+function kembangApi() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  berhenti = false;
+  c.width = innerWidth;
+  c.height = innerHeight;
+  for (let k = 0; k < 5; k++) {
+    const x = Math.random() * c.width;
+    const y = Math.random() * c.height * 0.6;
+    const warna = ["#ffd58a", "#f6b8c8", "#9fe3d5"][k % 3];
+    for (let i = 0; i < 50; i++) {
+      const a = Math.random() * 6.28;
+      const v = Math.random() * 4 + 1;
+      titik.push({
+        x,
+        y,
+        vx: Math.cos(a) * v,
+        vy: Math.sin(a) * v,
+        umur: 90,
+        warna
+      });
+    }
+  }
+  if (!jalan) gambar();
+}
+
+function gambar() {
+  g.clearRect(0, 0, c.width, c.height);
+  titik = berhenti ? [] : titik.filter(t => --t.umur > 0);
+  for (const t of titik) {
+    t.x += t.vx;
+    t.y += t.vy;
+    t.vy += 0.04;
+    g.globalAlpha = t.umur / 90;
+    g.fillStyle = t.warna;
+    g.fillRect(t.x, t.y, 3, 3);
+  }
+  jalan = titik.length > 0;
+  if (jalan) requestAnimationFrame(gambar);
+}
+
+const $ = id => document.getElementById(id);
+$("buka").onclick = () => {
+  $("sampul").hidden = true;
+  $("isi").hidden = false;
+};
+$("nyala").onclick = kembangApi;
+$("bersihkan").onclick = () => {
+  berhenti = true;
+  titik = [];
+  jalan = false;
+  g.clearRect(0, 0, c.width, c.height);
+};
+
+const pesanKecil = [
+  "Aku kangen ngobrol santai sama kamu.",
+  "Makasih udah sabar sama aku selama ini.",
+  "Ketawamu itu salah satu hal favoritku.",
+  "Jangan lupa makan, ya. Lagi berantem pun aku tetap peduli.",
+  "Semoga 2027 baik banget sama kamu."
+];
+let urut = 0;
+$("ambil").onclick = () => {
+  $("kertas").textContent = pesanKecil[urut++ % pesanKecil.length];
+};
+
+// hitung mundur mengikuti jam di perangkat yang membuka
+const target = new Date(2027, 0, 1);
+let sudahRayakan = false;
+function hitung() {
+  const d = Math.ceil((target - Date.now()) / 1000);
+  if (d <= 0) {
+    $("hitung").textContent = "Selamat tahun baru, kamu! 🥳";
+    if (!sudahRayakan) {
+      sudahRayakan = true;
+      kembangApi();
+    }
+    return;
+  }
+  const jam = Math.floor(d / 3600);
+  const menit = Math.floor(d / 60) % 60;
+  $("hitung").textContent = jam + " jam " + menit + " menit " + (d % 60) + " detik lagi";
+  setTimeout(hitung, 1000);
+}
+hitung();
+
+let timerPeluk;
+const mulaiPeluk = () => {
+  clearTimeout(timerPeluk);
+  $("hasilPeluk").textContent = "Lagi meluk… tahan terus 🫂";
+  timerPeluk = setTimeout(() => {
+    $("hasilPeluk").textContent = "Pelukannya sampai. Anggap aja aku di situ 🤍";
+    timerPeluk = null;
+  }, 3000);
+};
+const lepasPeluk = () => {
+  if (!timerPeluk) return;
+  clearTimeout(timerPeluk);
+  timerPeluk = null;
+  $("hasilPeluk").textContent = "Yah, kecepetan lepasnya. Tahan 3 detik ya.";
+};
+const peluk = $("peluk");
+peluk.onpointerdown = mulaiPeluk;
+peluk.onpointerup = peluk.onpointercancel = peluk.onpointerleave = lepasPeluk;
+peluk.onkeydown = e => {
+  if ((e.key === " " || e.key === "Enter") && !e.repeat) mulaiPeluk();
+};
+peluk.onkeyup = lepasPeluk;
+peluk.oncontextmenu = e => e.preventDefault();
+
+document.querySelectorAll(".buka-kalau").forEach(b => {
+  b.onclick = () => {
+    $("pesanKalau").textContent = b.dataset.p;
+  };
+});
+
+document.querySelectorAll(".rasa").forEach(b => {
+  b.onclick = () => {
+    $("balasRasa").textContent = b.dataset.p;
+  };
+});
+
+let skor = 0;
+$("hati").onclick = () => {
+  skor++;
+  if (skor < 10) {
+    $("skor").textContent = skor + " / 10";
+    $("hati").style.left = Math.random() * 80 + "%";
+    $("hati").style.top = Math.random() * 70 + "%";
+  } else {
+    $("skor").textContent = "Dapet! Pesan rahasianya: sejauh apa pun, aku tetap milih kamu 💗";
+    if (skor === 10) kembangApi();
+  }
+};
+
+$("kangen").oninput = e => {
+  const n = +e.target.value;
+  const teks =
+    n === 0
+      ? "Masa nol? 🥺"
+      : n < 40
+        ? "Dikit aja nih?"
+        : n < 80
+          ? "Nah, mulai ngaku."
+          : n < 100
+            ? "Aku juga, banget."
+            : "Sama. Aku kangennya mentok 🤍";
+  $("hasilKangen").textContent = n + "% · " + teks;
+};
+
+let bunga = [];
+document.querySelectorAll(".bunga").forEach(b => {
+  b.onclick = () => {
+    if (bunga.length < 12) bunga.push(b.textContent);
+    $("buket").textContent = bunga.join("") + (bunga.length === 12 ? " 💐" : "");
+  };
+});
+$("ulang").onclick = () => {
+  bunga = [];
+  $("buket").textContent = "";
+};
+
+document.querySelectorAll(".alasan").forEach(b => {
+  b.onclick = () => {
+    b.textContent = b.dataset.p;
+  };
+});
+
+const gosok = $("gosok");
+const kg = gosok.getContext("2d");
+function tutup() {
+  gosok.width = gosok.clientWidth;
+  gosok.height = gosok.clientHeight;
+  kg.fillStyle = "#8d88b8";
+  kg.fillRect(0, 0, gosok.width, gosok.height);
+  kg.fillStyle = "#1d1b3a";
+  kg.font = "600 18px Georgia";
+  kg.textAlign = "center";
+  kg.fillText("Gosok di sini ✨", gosok.width / 2, gosok.height / 2);
+  kg.globalCompositeOperation = "destination-out";
+}
+function hapus(e) {
+  if (e.type === "pointermove" && !e.buttons) return;
+  const k = gosok.getBoundingClientRect();
+  kg.beginPath();
+  kg.arc(e.clientX - k.left, e.clientY - k.top, 22, 0, 7);
+  kg.fill();
+}
+gosok.onpointerdown = gosok.onpointermove = hapus;
+$("intip").onclick = () => {
+  gosok.hidden = true;
+};
+$("buka").addEventListener("click", tutup);
+
+document.querySelectorAll(".topik").forEach(b => {
+  b.onclick = () => {
+    $("hasilTopik").textContent = b.dataset.p;
+  };
+});
+
+const fokusInputs = [...document.querySelectorAll(".fokus")];
+fokusInputs.forEach(inp => {
+  inp.onchange = () => {
+    const dipilih = fokusInputs.filter(x => x.checked).map(x => x.value);
+    $("ringkasFokus").textContent = dipilih.length
+      ? "Dipilih (" + dipilih.length + "): " + dipilih.join(" · ")
+      : "";
+  };
+});
+
+const KEY_RESOLUSI = "resolusi_2027_list";
+function muatResolusi() {
+  try {
+    return JSON.parse(localStorage.getItem(KEY_RESOLUSI)) || [];
+  } catch {
+    return [];
+  }
+}
+function simpanResolusi(arr) {
+  try {
+    localStorage.setItem(KEY_RESOLUSI, JSON.stringify(arr));
+  } catch {}
+}
+function renderResolusi() {
+  const ul = $("daftarResolusi");
+  const data = muatResolusi();
+  ul.innerHTML = "";
+  data.forEach((item, idx) => {
+    const li = document.createElement("li");
+    const span = document.createElement("span");
+    span.textContent = item;
+    const btn = document.createElement("button");
+    btn.className = "hapus-item";
+    btn.textContent = "Hapus";
+    btn.onclick = () => {
+      const baru = muatResolusi().filter((_, i) => i !== idx);
+      simpanResolusi(baru);
+      renderResolusi();
+    };
+    li.append(span, btn);
+    ul.appendChild(li);
+  });
+}
+$("tambahResolusi").onclick = () => {
+  const teks = $("inputResolusi").value.trim();
+  if (!teks) return;
+  const data = muatResolusi();
+  data.push(teks);
+  simpanResolusi(data);
+  $("inputResolusi").value = "";
+  renderResolusi();
+};
+renderResolusi();
+
+document.querySelectorAll(".kuis").forEach(b => {
+  b.onclick = () => {
+    $("hasilKuis").textContent = b.dataset.p;
+  };
+});
+
+const siapInputs = [...document.querySelectorAll(".siap")];
+siapInputs.forEach(inp => {
+  inp.onchange = () => {
+    const dipilih = siapInputs.filter(x => x.checked).map(x => x.value);
+    $("ringkasSiap").textContent = dipilih.length
+      ? "Tercatat (" + dipilih.length + "): " + dipilih.join(" · ")
+      : "";
+  };
+});
+
+const daftarPujian = [
+  "Kamu itu sabar banget, lebih dari yang kamu kira.",
+  "Senyum kamu candu.",
+  "Kamu udah berjuang keren banget tahun ini.",
+  "Cara kamu care sama orang kadang lucu.",
+  "Kamu tetap gemesin, bahkan waktu lagi cemburu beratt."
+];
+let p = 0;
+$("puji").onclick = () => {
+  $("pujian").textContent = daftarPujian[p++ % daftarPujian.length];
+};
+</script>
+</body>
+</html>
